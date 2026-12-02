@@ -12,7 +12,7 @@ def load(query):
     return con.sql(query).df()
 
 
-st.title("Deutsche Bahn Delays - September 2026")
+st.title("Deutsche Bahn Delays - August to October 2026")
 
 # 1) by train type
 st.header("Average delay by train type")

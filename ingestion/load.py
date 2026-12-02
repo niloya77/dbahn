@@ -4,7 +4,7 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "transform" / "dbahn_transform" / "dev.duckdb"  # database file
-FILE = ROOT / "data" / "monthly_processed_data" / "data-2026-09.parquet"
+FILE = ROOT / "data" / "monthly_processed_data" / "data-*.parquet"
 
 con = duckdb.connect(str(DB))
 con.sql("create schema if not exists raw")  # a folder-like group for raw tables
