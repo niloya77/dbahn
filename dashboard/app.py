@@ -29,7 +29,12 @@ st.header("Average delay by hour of the day")
 by_hour = load("select hour, avg_delay_min from delay_by_hour order by hour")
 st.line_chart(by_hour, x="hour", y="avg_delay_min")
 
-# 3) by station
+# 3) by weekday (sorted Sunday to Saturday by weekday_num)
+st.header("Average delay by day of the week")
+by_weekday = load("select weekday, avg_delay_min from delay_by_weekday order by weekday_num")
+st.bar_chart(by_weekday, x="weekday", y="avg_delay_min", sort=False)
+
+# 4) by station
 st.header("Stations with the highest average delay")
 by_station = load("""
     select station_name, stops, avg_delay_min
